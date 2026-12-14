@@ -1,0 +1,17 @@
+[Unit]
+Description=BRUT Telegram shop bot (USDT TRC20)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=brut
+Group=brut
+WorkingDirectory=/opt/brut-bot
+ExecStart=/usr/bin/python3 bot/main.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

@@ -16,3 +16,6 @@ tools/private_key.pem
 settings.json
 *.log
 *.tmp
+bot/config.json
+*.exe
+.multitool/

@@ -1,0 +1,16 @@
+{
+  "token": "",
+  "usdt_address": "",
+  "network": "TRC20",
+  "price_usdt": 3.0,
+  "days": 30,
+  "admin_ids": [],
+  "download_url": "https://5.42.107.104.nip.io/download/MultiToolClips.exe",
+  "product_name": "BRUT — нарезка клипов и UI-кит (PRO)",
+  "server_url": "https://5.42.107.104.nip.io/license",
+  "trongrid_api_key": "",
+  "admin_usernames": [
+    "yxably"
+  ],
+  "free_download_url": "https://5.42.107.104.nip.io/download/MultiToolClips-free.exe"
+}

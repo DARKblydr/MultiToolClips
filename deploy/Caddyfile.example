@@ -1,0 +1,26 @@
+# HTTPS-прокси для сервера активации BRUT.
+# 1) замените license.example.com на свой домен (A-запись должна указывать на сервер);
+# 2) скопируйте файл в /etc/caddy/Caddyfile и выполните: systemctl reload caddy.
+# Caddy сам получит сертификат Let's Encrypt.
+
+license.example.com {
+    encode zstd gzip
+
+    # ограничение размера тела: сервер принимает не больше 4 КБ
+    request_body {
+        max_size 8KB
+    }
+
+    reverse_proxy 127.0.0.1:8080 {
+        header_up X-Real-IP {remote_host}
+        transport http {
+            read_timeout 10s
+            write_timeout 10s
+        }
+    }
+
+    log {
+        output file /var/log/caddy/brut-license.log
+        format json
+    }
+}

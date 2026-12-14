@@ -11,8 +11,6 @@ import tempfile
 from pathlib import Path
 from typing import Callable, List, Optional, Sequence
 
-from version import __version__ as APP_VERSION
-
 from cutter import (
     Clip,
     automatic_clips,
@@ -158,11 +156,6 @@ def write_log(
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Выбрать фрагменты из видео и собрать вертикальные клипы."
-    )
-    parser.add_argument(
-        "--version",
-        action="version",
-        version=f"MultiToolClips {APP_VERSION}",
     )
     parser.add_argument("url", nargs="?", help="ссылка на доступное для загрузки видео")
     parser.add_argument(
